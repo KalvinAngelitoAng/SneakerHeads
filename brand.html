@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story - WoolTech</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FEFCF8;
+            color: #3A3A3A;
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #3A3A3A 0%, #B8B2A5 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .nav-blur {
+            backdrop-filter: blur(10px);
+            background-color: rgba(254, 252, 248, 0.9);
+        }
+        .timeline-item {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .timeline-item:hover {
+            transform: translateY(-2px);
+        }
+        .timeline-item.expanded {
+            background-color: #F5F1E8;
+        }
+        .timeline-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        .timeline-item.expanded .timeline-content {
+            max-height: 200px;
+        }
+        .hero-section {
+            background: linear-gradient(135deg, #FEFCF8 0%, #F5F1E8 100%);
+        }
+        .metric-card {
+            background: linear-gradient(135deg, #A8B5A0 0%, #B8B2A5 100%);
+            color: white;
+        }
+        .process-step {
+            transition: all 0.3s ease;
+        }
+        .process-step:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 nav-blur border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-xl font-semibold text-gradient">WoolTech</a>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="text-gray-600 hover:text-gray-900 px-3 py-2 text-sm font-medium transition-colors">Home</a>
+                        <a href="products.html" class="text-gray-600 hover:text-gray-900 px-3 py-2 text-sm font-medium transition-colors">Products</a>
+                        <a href="brand.html" class="text-gray-900 hover:text-gray-600 px-3 py-2 text-sm font-medium transition-colors">Brand</a>
+                        <a href="cart.html" class="text-gray-600 hover:text-gray-900 px-3 py-2 text-sm font-medium transition-colors relative">
+                            Cart
+                            <span id="cart-counter" class="absolute -top-1 -right-1 bg-gray-900 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center hidden">0</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button class="text-gray-600 hover:text-gray-900">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section pt-24 pb-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-5xl md:text-6xl font-light text-gray-900 mb-6">Our Story</h1>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+                    Founded on the belief that sustainable materials and urban technology can coexist, WoolTech represents a new era of conscious footwear design.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brand Mission -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-4xl font-light text-gray-900 mb-8">Our Mission</h2>
+                    <div class="space-y-6 text-lg text-gray-600 leading-relaxed">
+                        <p>
+                            We believe that the future of fashion lies in the harmony between nature and technology. Every pair of WoolTech sneakers is crafted from ethically sourced merino wool, combining traditional craftsmanship with cutting-edge sustainable innovation.
+                        </p>
+                        <p>
+                            Our commitment extends beyond creating exceptional footwear. We're building a community of conscious consumers who value both style and environmental responsibility. Through transparent sourcing, renewable materials, and carbon-neutral manufacturing, we're proving that luxury and sustainability are not mutually exclusive.
+                        </p>
+                        <p>
+                            Join us in redefining what it means to walk lightly on our planet while stepping boldly into the future of sustainable fashion.
+                        </p>
+                    </div>
+                </div>
+                <div class="relative">
+                    <img src="https://kimi-web-img.moonshot.cn/img/www.woolmark.com/a5ace25de2483345f6c663b63b4b942252b120aa.jpg" 
+                         alt="Wool production process" 
+                         class="w-full h-96 object-cover rounded-lg shadow-sm">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent rounded-lg"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-light text-gray-900 mb-4">Our Journey</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    From humble beginnings to sustainable innovation, explore the milestones that shaped WoolTech.
+                </p>
+            </div>
+
+            <div id="brand-timeline" class="max-w-4xl mx-auto">
+                <div class="timeline-item bg-white rounded-lg p-6 mb-4 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-gray-900 rounded-full flex items-center justify-center text-white font-semibold mr-4">2018</div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900">Foundation</h3>
+                                <p class="text-gray-600">WoolTech was born from a simple idea</p>
+                            </div>
+                        </div>
+                        <svg class="w-5 h-5 text-gray-400 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </div>
+                    <div class="timeline-content mt-4 pl-16">
+                        <p class="text-gray-600">
+                            Founded by environmental engineers and fashion designers who shared a vision of creating sustainable footwear that didn't compromise on style or performance. Started with a small workshop and a commitment to using only renewable materials.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item bg-white rounded-lg p-6 mb-4 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-gray-900 rounded-full flex items-center justify-center text-white font-semibold mr-4">2019</div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900">First Collection</h3>
+                                <p class="text-gray-600">Launch of our signature Urban Wooler</p>
+                            </div>
+                        </div>
+                        <svg class="w-5 h-5 text-gray-400 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </div>
+                    <div class="timeline-content mt-4 pl-16">
+                        <p class="text-gray-600">
+                            Introduced our first line of merino wool sneakers, featuring innovative felting techniques and sustainable manufacturing processes. The Urban Wooler became an instant favorite among conscious consumers.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item bg-white rounded-lg p-6 mb-4 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-gray-900 rounded-full flex items-center justify-center text-white font-semibold mr-4">2020</div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900">B-Corp Certification</h3>
+                                <p class="text-gray-600">Recognized for social and environmental performance</p>
+                            </div>
+                        </div>
+                        <svg class="w-5 h-5 text-gray-400 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </div>
+                    <div class="timeline-content mt-4 pl-16">
+                        <p class="text-gray-600">
+                            Achieved B-Corp certification, meeting the highest standards of social and environmental performance. This milestone validated our commitment to using business as a force for good.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item bg-white rounded-lg p-6 mb-4 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-gray-900 rounded-full flex items-center justify-center text-white font-semibold mr-4">2021</div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900">Innovation Lab</h3>
+                                <p class="text-gray-600">Established our sustainable materials research center</p>
+                            </div>
+                        </div>
+                        <svg class="w-5 h-5 text-gray-400 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </div>
+                    <div class="timeline-content mt-4 pl-16">
+                        <p class="text-gray-600">
+                            Opened our innovation laboratory dedicated to developing next-generation sustainable materials. Started research into biodegradable polymers and advanced wool treatments.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item bg-white rounded-lg p-6 mb-4 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-gray-900 rounded-full flex items-center justify-center text-white font-semibold mr-4">2022</div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900">Trail Collection</h3>
+                                <p class="text-gray-600">Expanded into outdoor performance footwear</p>
+                            </div>
+                        </div>
+                        <svg class="w-5 h-5 text-gray-400 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </div>
+                    <div class="timeline-content mt-4 pl-16">
+                        <p class="text-gray-600">
+                            Launched our Trail Runner collection, combining merino wool with advanced grip technology for outdoor enthusiasts. Achieved 60% reduction in carbon footprint compared to traditional trail shoes.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item bg-white rounded-lg p-6 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-gray-900 rounded-full flex items-center justify-center text-white font-semibold mr-4">2024</div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900">Global Impact</h3>
+                                <p class="text-gray-600">Expanding sustainable fashion worldwide</p>
+                            </div>
+                        </div>
+                        <svg class="w-5 h-5 text-gray-400 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </div>
+                    <div class="timeline-content mt-4 pl-16">
+                        <p class="text-gray-600">
+                            Today, WoolTech continues to lead the sustainable fashion movement, with customers in over 30 countries. We've offset 100% of our carbon emissions and continue to innovate in eco-friendly footwear technology.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sustainability Metrics -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-light text-gray-900 mb-4">Our Impact</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Measurable results in our commitment to environmental responsibility.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+                <div class="metric-card rounded-lg p-8 text-center">
+                    <div class="text-4xl font-bold mb-2">60%</div>
+                    <div class="text-sm opacity-90">Carbon Footprint Reduction</div>
+                </div>
+                <div class="metric-card rounded-lg p-8 text-center">
+                    <div class="text-4xl font-bold mb-2">100%</div>
+                    <div class="text-sm opacity-90">Renewable Materials</div>
+                </div>
+                <div class="metric-card rounded-lg p-8 text-center">
+                    <div class="text-4xl font-bold mb-2">30+</div>
+                    <div class="text-sm opacity-90">Countries Served</div>
+                </div>
+                <div class="metric-card rounded-lg p-8 text-center">
+                    <div class="text-4xl font-bold mb-2">50K+</div>
+                    <div class="text-sm opacity-90">Pairs Sold</div>
+                </div>
+            </div>
+
+            <div class="bg-gray-50 rounded-lg p-8">
+                <h3 class="text-2xl font-semibold text-gray-900 mb-6 text-center">Environmental Impact Breakdown</h3>
+                <div id="impact-chart" style="height: 400px;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Production Process -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-light text-gray-900 mb-4">From Sheep to Street</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Our sustainable production process ensures every step respects both people and planet.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="process-step bg-white rounded-lg p-6 text-center shadow-sm">
+                    <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">Ethical Sourcing</h3>
+                    <p class="text-sm text-gray-600">Merino wool from certified sustainable farms in New Zealand and Portugal</p>
+                </div>
+
+                <div class="process-step bg-white rounded-lg p-6 text-center shadow-sm">
+                    <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">Innovation Lab</h3>
+                    <p class="text-sm text-gray-600">Advanced treatments for durability, comfort, and performance</p>
+                </div>
+
+                <div class="process-step bg-white rounded-lg p-6 text-center shadow-sm">
+                    <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">Craftsmanship</h3>
+                    <p class="text-sm text-gray-600">Hand-assembled by skilled artisans using traditional techniques</p>
+                </div>
+
+                <div class="process-step bg-white rounded-lg p-6 text-center shadow-sm">
+                    <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">Quality Control</h3>
+                    <p class="text-sm text-gray-600">Rigorous testing ensures every pair meets our high standards</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-light text-gray-900 mb-4">Our Community</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Join thousands of conscious consumers making a difference through sustainable fashion choices.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-gray-50 rounded-lg p-8 text-center">
+                    <div class="w-16 h-16 bg-gray-200 rounded-full mx-auto mb-4 flex items-center justify-center">
+                        <span class="text-2xl font-bold text-gray-600">"</span>
+                    </div>
+                    <p class="text-gray-600 mb-4 italic">
+                        "The most comfortable sneakers I've ever owned, and knowing they're sustainable makes them even better."
+                    </p>
+                    <div class="font-semibold text-gray-900">Sarah M.</div>
+                    <div class="text-sm text-gray-500">Verified Customer</div>
+                </div>
+
+                <div class="bg-gray-50 rounded-lg p-8 text-center">
+                    <div class="w-16 h-16 bg-gray-200 rounded-full mx-auto mb-4 flex items-center justify-center">
+                        <span class="text-2xl font-bold text-gray-600">"</span>
+                    </div>
+                    <p class="text-gray-600 mb-4 italic">
+                        "Quality, comfort, and sustainability - WoolTech delivers on all fronts. My go-to everyday shoes."
+                    </p>
+                    <div class="font-semibold text-gray-900">Michael R.</div>
+                    <div class="text-sm text-gray-500">Verified Customer</div>
+                </div>
+
+                <div class="bg-gray-50 rounded-lg p-8 text-center">
+                    <div class="w-16 h-16 bg-gray-200 rounded-full mx-auto mb-4 flex items-center justify-center">
+                        <span class="text-2xl font-bold text-gray-600">"</span>
+                    </div>
+                    <p class="text-gray-600 mb-4 italic">
+                        "Finally, sustainable footwear that doesn't compromise on style or performance. Absolutely love them!"
+                    </p>
+                    <div class="font-semibold text-gray-900">Emma L.</div>
+                    <div class="text-sm text-gray-500">Verified Customer</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h3 class="text-2xl font-light mb-4 text-gradient">WoolTech</h3>
+                <p class="text-gray-400 mb-6">Natural wool meets urban tech</p>
+                <p class="text-sm text-gray-500">
+                    © 2024 WoolTech. Crafted with sustainable materials for conscious consumers.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize timeline interactions
+            const timelineItems = document.querySelectorAll('.timeline-item');
+            timelineItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    // Close other items
+                    timelineItems.forEach(otherItem => {
+                        if (otherItem !== item) {
+                            otherItem.classList.remove('expanded');
+                        }
+                    });
+                    
+                    // Toggle current item
+                    item.classList.toggle('expanded');
+                });
+            });
+
+            // Initialize sustainability chart
+            if (typeof echarts !== 'undefined') {
+                const chart = echarts.init(document.getElementById('impact-chart'));
+                
+                const option = {
+                    color: ['#A8B5A0', '#E8DCC6', '#B8B2A5', '#D4C4B0'],
+                    tooltip: {
+                        trigger: 'item',
+                        formatter: '{a} <br/>{b}: {c}%'
+                    },
+                    legend: {
+                        orient: 'horizontal',
+                        bottom: '0%',
+                        data: ['Carbon Reduction', 'Renewable Materials', 'Water Conservation', 'Waste Reduction']
+                    },
+                    series: [{
+                        name: 'Environmental Impact',
+                        type: 'pie',
+                        radius: ['40%', '70%'],
+                        center: ['50%', '45%'],
+                        data: [
+                            { value: 60, name: 'Carbon Reduction' },
+                            { value: 25, name: 'Renewable Materials' },
+                            { value: 10, name: 'Water Conservation' },
+                            { value: 5, name: 'Waste Reduction' }
+                        ],
+                        emphasis: {
+                            itemStyle: {
+                                shadowBlur: 10,
+                                shadowOffsetX: 0,
+                                shadowColor: 'rgba(0, 0, 0, 0.5)'
+                            }
+                        },
+                        label: {
+                            show: true,
+                            formatter: '{b}\n{c}%'
+                        }
+                    }]
+                };
+                
+                chart.setOption(option);
+                
+                // Make chart responsive
+                window.addEventListener('resize', () => {
+                    chart.resize();
+                });
+            }
+
+            // Animate metrics on scroll
+            const observerOptions = {
+                threshold: 0.5,
+                rootMargin: '0px 0px -100px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const metrics = entry.target.querySelectorAll('.metric-card');
+                        metrics.forEach((metric, index) => {
+                            setTimeout(() => {
+                                metric.style.transform = 'translateY(0)';
+                                metric.style.opacity = '1';
+                            }, index * 100);
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            const metricsSection = document.querySelector('.metric-card').parentElement.parentElement;
+            if (metricsSection) {
+                observer.observe(metricsSection);
+            }
+
+            // Set initial state for metrics animation
+            document.querySelectorAll('.metric-card').forEach(metric => {
+                metric.style.transform = 'translateY(20px)';
+                metric.style.opacity = '0';
+                metric.style.transition = 'all 0.6s ease';
+            });
+        });
+    </script>
+</body>
+</html>

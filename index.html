@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WoolTech - Natural Wool Meets Urban Tech</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+    <link href="https://unpkg.com/splitting@1.0.6/dist/splitting.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FEFCF8;
+            color: #3A3A3A;
+        }
+        .hero-bg {
+            background-image: url('resources/hero-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #3A3A3A 0%, #B8B2A5 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .product-card {
+            transition: all 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-4px);
+        }
+        .nav-blur {
+            backdrop-filter: blur(10px);
+            background-color: rgba(254, 252, 248, 0.9);
+        }
+        #hero-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 nav-blur border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <h1 class="text-xl font-semibold text-gradient">WoolTech</h1>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="text-gray-900 hover:text-gray-600 px-3 py-2 text-sm font-medium transition-colors">Home</a>
+                        <a href="products.html" class="text-gray-600 hover:text-gray-900 px-3 py-2 text-sm font-medium transition-colors">Products</a>
+                        <a href="brand.html" class="text-gray-600 hover:text-gray-900 px-3 py-2 text-sm font-medium transition-colors">Brand</a>
+                        <a href="cart.html" class="text-gray-600 hover:text-gray-900 px-3 py-2 text-sm font-medium transition-colors relative">
+                            Cart
+                            <span id="cart-counter" class="absolute -top-1 -right-1 bg-gray-900 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center hidden">0</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button class="text-gray-600 hover:text-gray-900">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center hero-bg">
+        <div id="hero-canvas"></div>
+        <div class="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+            <h1 class="hero-title text-5xl md:text-7xl font-light mb-6 text-gradient">
+                Natural Wool Meets Urban Tech
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-600 mb-8 max-w-2xl mx-auto leading-relaxed">
+                Sustainable luxury footwear crafted from premium merino wool, designed for the conscious urban explorer.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="products.html" class="bg-gray-900 text-white px-8 py-4 rounded-md text-lg font-medium hover:bg-gray-800 transition-colors">
+                    Explore Collection
+                </a>
+                <a href="brand.html" class="border border-gray-300 text-gray-700 px-8 py-4 rounded-md text-lg font-medium hover:bg-gray-50 transition-colors">
+                    Our Story
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-light text-gray-900 mb-4">Featured Collection</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Discover our most popular wool sneakers, crafted with sustainable materials and urban sophistication.
+                </p>
+            </div>
+            
+            <div id="featured-products" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Featured products will be populated by JavaScript -->
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="products.html" class="inline-flex items-center text-gray-900 hover:text-gray-600 transition-colors">
+                    View All Products
+                    <svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brand Promise -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-4xl font-light text-gray-900 mb-6">Sustainable Luxury</h2>
+                    <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                        Every pair of WoolTech sneakers represents a commitment to environmental responsibility without compromising on style or performance. Our merino wool is ethically sourced, renewable, and biodegradable.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mr-4">
+                                <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-medium text-gray-900">60% Reduced Carbon Footprint</h3>
+                                <p class="text-sm text-gray-600">Compared to traditional synthetic sneakers</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mr-4">
+                                <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-medium text-gray-900">100% Renewable Materials</h3>
+                                <p class="text-sm text-gray-600">From sustainable sources</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mr-4">
+                                <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-medium text-gray-900">B-Corp Certified</h3>
+                                <p class="text-sm text-gray-600">Meeting highest social and environmental standards</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-sm">
+                    <h3 class="text-xl font-medium text-gray-900 mb-6">Environmental Impact</h3>
+                    <div id="sustainability-chart" style="height: 300px;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lifestyle Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="order-2 md:order-1">
+                    <img src="https://kimi-web-img.moonshot.cn/img/www.woolmark.com/a5ace25de2483345f6c663b63b4b942252b120aa.jpg" 
+                         alt="Urban lifestyle with wool sneakers" 
+                         class="w-full h-96 object-cover rounded-lg shadow-sm">
+                </div>
+                <div class="order-1 md:order-2">
+                    <h2 class="text-4xl font-light text-gray-900 mb-6">Designed for Urban Life</h2>
+                    <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                        From morning commutes to weekend adventures, our wool sneakers adapt to your lifestyle. Natural temperature regulation keeps you comfortable in any environment.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <h3 class="font-medium text-gray-900 mb-2">Temperature Regulating</h3>
+                            <p class="text-sm text-gray-600">Keeps you cool in summer, warm in winter</p>
+                        </div>
+                        <div>
+                            <h3 class="font-medium text-gray-900 mb-2">Odor Resistant</h3>
+                            <p class="text-sm text-gray-600">Natural antimicrobial properties</p>
+                        </div>
+                        <div>
+                            <h3 class="font-medium text-gray-900 mb-2">Moisture Wicking</h3>
+                            <p class="text-sm text-gray-600">Keeps feet dry and comfortable</p>
+                        </div>
+                        <div>
+                            <h3 class="font-medium text-gray-900 mb-2">Machine Washable</h3>
+                            <p class="text-sm text-gray-600">Easy care for busy lifestyles</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h3 class="text-2xl font-light mb-4 text-gradient">WoolTech</h3>
+                <p class="text-gray-400 mb-6">Natural wool meets urban tech</p>
+                <p class="text-sm text-gray-500">
+                    © 2024 WoolTech. Crafted with sustainable materials for conscious consumers.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script>
+        // Initialize featured products on homepage
+        document.addEventListener('DOMContentLoaded', () => {
+            const featuredProducts = [
+                { id: 1, name: "Urban Wooler", color: "Navy", price: 135, image: "https://kimi-web-img.moonshot.cn/img/neemans.com/5a91af01683e91101d13762ee9284ad8613ab10e.jpg", sizes: [7, 8, 9, 10, 11, 12] },
+                { id: 2, name: "Urban Wooler", color: "Oat", price: 135, image: "https://kimi-web-img.moonshot.cn/img/media-photos.depop.com/cc3cacbef3fbdb393db8ed1489ed142198cf0be6.jpg", sizes: [7, 8, 9, 10, 11] },
+                { id: 5, name: "Trail Runner", color: "Forest", price: 165, image: "https://kimi-web-img.moonshot.cn/img/assets.newatlas.com/10eab8a733dbc037b4bba4e2f1002629a30b477d", sizes: [7, 8, 9, 10, 11, 12, 13] },
+                { id: 9, name: "Urban Knit", color: "Charcoal", price: 145, image: "https://kimi-web-img.moonshot.cn/img/harmony783.com/b269c9e8c43041eebc49e39c1d87a723311dc555.jpg", sizes: [7, 8, 9, 10, 11] },
+                { id: 3, name: "Urban Wooler", color: "Mist Grey", price: 135, image: "https://kimi-web-img.moonshot.cn/img/cdn.shopify.com/ce4e9fc73b95a76cad39bbccfd0824433a8435d2.png", sizes: [8, 9, 10, 11, 12] },
+                { id: 10, name: "Urban Knit", color: "Cream", price: 145, image: "https://kimi-web-img.moonshot.cn/img/woolenclogs.com/104c35b194c15f3cf31f183069c6a4b67a105d33.webp", sizes: [8, 9, 10, 11, 12] }
+            ];
+
+            const container = document.getElementById('featured-products');
+            container.innerHTML = featuredProducts.map(product => `
+                <div class="product-card bg-white rounded-lg shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                    <div class="aspect-square overflow-hidden">
+                        <img src="${product.image}" alt="${product.name} - ${product.color}" 
+                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-medium text-gray-900 mb-1">${product.name}</h3>
+                        <p class="text-sm text-gray-500 mb-2">${product.color}</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xl font-semibold text-gray-900">$${product.price}</span>
+                            <select class="size-select border border-gray-300 rounded-md px-3 py-1 text-sm">
+                                ${product.sizes.map(size => `<option value="${size}">Size ${size}</option>`).join('')}
+                            </select>
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="quick-view flex-1 bg-gray-100 text-gray-700 px-4 py-2 rounded-md text-sm hover:bg-gray-200 transition-colors" 
+                                    data-product-id="${product.id}">Quick View</button>
+                            <button class="add-to-cart flex-1 bg-gray-900 text-white px-4 py-2 rounded-md text-sm hover:bg-gray-800 transition-colors" 
+                                    data-product-id="${product.id}">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Initialize sustainability chart
+            if (typeof echarts !== 'undefined') {
+                const chart = echarts.init(document.getElementById('sustainability-chart'));
+                const option = {
+                    color: ['#A8B5A0', '#E8DCC6', '#B8B2A5'],
+                    tooltip: {
+                        trigger: 'item',
+                        formatter: '{a} <br/>{b}: {c}%'
+                    },
+                    series: [{
+                        name: 'Environmental Impact',
+                        type: 'pie',
+                        radius: '70%',
+                        data: [
+                            { value: 60, name: 'Carbon Reduction' },
+                            { value: 25, name: 'Renewable Materials' },
+                            { value: 15, name: 'Sustainable Packaging' }
+                        ],
+                        emphasis: {
+                            itemStyle: {
+                                shadowBlur: 10,
+                                shadowOffsetX: 0,
+                                shadowColor: 'rgba(0, 0, 0, 0.5)'
+                            }
+                        }
+                    }]
+                };
+                chart.setOption(option);
+            }
+        });
+    </script>
+</body>
+</html>

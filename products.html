@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - WoolTech</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FEFCF8;
+            color: #3A3A3A;
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #3A3A3A 0%, #B8B2A5 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .product-card {
+            transition: all 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-4px);
+        }
+        .nav-blur {
+            backdrop-filter: blur(10px);
+            background-color: rgba(254, 252, 248, 0.9);
+        }
+        .filter-sidebar {
+            background-color: #F5F1E8;
+        }
+        .filter-section {
+            border-bottom: 1px solid #E8DCC6;
+        }
+        .filter-section:last-child {
+            border-bottom: none;
+        }
+        .color-swatch {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid #E8DCC6;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .color-swatch:hover {
+            border-color: #B8B2A5;
+            transform: scale(1.1);
+        }
+        .color-swatch.active {
+            border-color: #3A3A3A;
+            border-width: 3px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 nav-blur border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-xl font-semibold text-gradient">WoolTech</a>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="text-gray-600 hover:text-gray-900 px-3 py-2 text-sm font-medium transition-colors">Home</a>
+                        <a href="products.html" class="text-gray-900 hover:text-gray-600 px-3 py-2 text-sm font-medium transition-colors">Products</a>
+                        <a href="brand.html" class="text-gray-600 hover:text-gray-900 px-3 py-2 text-sm font-medium transition-colors">Brand</a>
+                        <a href="cart.html" class="text-gray-600 hover:text-gray-900 px-3 py-2 text-sm font-medium transition-colors relative">
+                            Cart
+                            <span id="cart-counter" class="absolute -top-1 -right-1 bg-gray-900 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center hidden">0</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button class="text-gray-600 hover:text-gray-900">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="pt-24 pb-12 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-4xl md:text-5xl font-light text-gray-900 mb-4">Our Collection</h1>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Discover our complete range of sustainable wool sneakers, designed for urban exploration and natural comfort.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+        <div class="flex flex-col lg:flex-row gap-8">
+            <!-- Filter Sidebar -->
+            <div class="lg:w-1/4">
+                <div class="filter-sidebar rounded-lg p-6 sticky top-24">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-lg font-semibold text-gray-900">Filters</h2>
+                        <button id="clear-filters" class="text-sm text-gray-600 hover:text-gray-900 transition-colors">Clear All</button>
+                    </div>
+
+                    <!-- Size Filter -->
+                    <div class="filter-section pb-6 mb-6">
+                        <h3 class="font-medium text-gray-900 mb-4">Size</h3>
+                        <div class="grid grid-cols-3 gap-2">
+                            <label class="flex items-center">
+                                <input type="checkbox" name="size" value="7" class="filter-input sr-only">
+                                <span class="size-option w-full text-center py-2 px-3 border border-gray-300 rounded-md text-sm cursor-pointer hover:bg-gray-100 transition-colors">7</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" name="size" value="8" class="filter-input sr-only">
+                                <span class="size-option w-full text-center py-2 px-3 border border-gray-300 rounded-md text-sm cursor-pointer hover:bg-gray-100 transition-colors">8</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" name="size" value="9" class="filter-input sr-only">
+                                <span class="size-option w-full text-center py-2 px-3 border border-gray-300 rounded-md text-sm cursor-pointer hover:bg-gray-100 transition-colors">9</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" name="size" value="10" class="filter-input sr-only">
+                                <span class="size-option w-full text-center py-2 px-3 border border-gray-300 rounded-md text-sm cursor-pointer hover:bg-gray-100 transition-colors">10</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" name="size" value="11" class="filter-input sr-only">
+                                <span class="size-option w-full text-center py-2 px-3 border border-gray-300 rounded-md text-sm cursor-pointer hover:bg-gray-100 transition-colors">11</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" name="size" value="12" class="filter-input sr-only">
+                                <span class="size-option w-full text-center py-2 px-3 border border-gray-300 rounded-md text-sm cursor-pointer hover:bg-gray-100 transition-colors">12</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" name="size" value="13" class="filter-input sr-only">
+                                <span class="size-option w-full text-center py-2 px-3 border border-gray-300 rounded-md text-sm cursor-pointer hover:bg-gray-100 transition-colors">13</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Color Filter -->
+                    <div class="filter-section pb-6 mb-6">
+                        <h3 class="font-medium text-gray-900 mb-4">Color</h3>
+                        <div class="space-y-3">
+                            <label class="flex items-center cursor-pointer">
+                                <input type="checkbox" name="color" value="navy" class="filter-input sr-only">
+                                <div class="color-swatch" style="background-color: #1e3a8a;"></div>
+                                <span class="ml-3 text-sm text-gray-700">Navy</span>
+                            </label>
+                            <label class="flex items-center cursor-pointer">
+                                <input type="checkbox" name="color" value="oat" class="filter-input sr-only">
+                                <div class="color-swatch" style="background-color: #E8DCC6;"></div>
+                                <span class="ml-3 text-sm text-gray-700">Oat</span>
+                            </label>
+                            <label class="flex items-center cursor-pointer">
+                                <input type="checkbox" name="color" value="mist grey" class="filter-input sr-only">
+                                <div class="color-swatch" style="background-color: #B8B2A5;"></div>
+                                <span class="ml-3 text-sm text-gray-700">Mist Grey</span>
+                            </label>
+                            <label class="flex items-center cursor-pointer">
+                                <input type="checkbox" name="color" value="sage" class="filter-input sr-only">
+                                <div class="color-swatch" style="background-color: #A8B5A0;"></div>
+                                <span class="ml-3 text-sm text-gray-700">Sage</span>
+                            </label>
+                            <label class="flex items-center cursor-pointer">
+                                <input type="checkbox" name="color" value="forest" class="filter-input sr-only">
+                                <div class="color-swatch" style="background-color: #166534;"></div>
+                                <span class="ml-3 text-sm text-gray-700">Forest</span>
+                            </label>
+                            <label class="flex items-center cursor-pointer">
+                                <input type="checkbox" name="color" value="charcoal" class="filter-input sr-only">
+                                <div class="color-swatch" style="background-color: #374151;"></div>
+                                <span class="ml-3 text-sm text-gray-700">Charcoal</span>
+                            </label>
+                            <label class="flex items-center cursor-pointer">
+                                <input type="checkbox" name="color" value="cream" class="filter-input sr-only">
+                                <div class="color-swatch" style="background-color: #FEFCF8; border: 1px solid #E8DCC6;"></div>
+                                <span class="ml-3 text-sm text-gray-700">Cream</span>
+                            </label>
+                            <label class="flex items-center cursor-pointer">
+                                <input type="checkbox" name="color" value="taupe" class="filter-input sr-only">
+                                <div class="color-swatch" style="background-color: #D4C4B0;"></div>
+                                <span class="ml-3 text-sm text-gray-700">Taupe</span>
+                            </label>
+                            <label class="flex items-center cursor-pointer">
+                                <input type="checkbox" name="color" value="olive" class="filter-input sr-only">
+                                <div class="color-swatch" style="background-color: #6B7280;"></div>
+                                <span class="ml-3 text-sm text-gray-700">Olive</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Style Filter -->
+                    <div class="filter-section pb-6 mb-6">
+                        <h3 class="font-medium text-gray-900 mb-4">Style</h3>
+                        <div class="space-y-2">
+                            <label class="flex items-center cursor-pointer">
+                                <input type="checkbox" name="style" value="urban" class="filter-input">
+                                <span class="ml-3 text-sm text-gray-700">Urban</span>
+                            </label>
+                            <label class="flex items-center cursor-pointer">
+                                <input type="checkbox" name="style" value="trail" class="filter-input">
+                                <span class="ml-3 text-sm text-gray-700">Trail</span>
+                            </label>
+                            <label class="flex items-center cursor-pointer">
+                                <input type="checkbox" name="style" value="knit" class="filter-input">
+                                <span class="ml-3 text-sm text-gray-700">Knit</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Price Range -->
+                    <div class="pb-6">
+                        <h3 class="font-medium text-gray-900 mb-4">Price Range</h3>
+                        <div class="space-y-2">
+                            <label class="flex items-center cursor-pointer">
+                                <input type="radio" name="price" value="0-140" class="filter-input">
+                                <span class="ml-3 text-sm text-gray-700">Under $140</span>
+                            </label>
+                            <label class="flex items-center cursor-pointer">
+                                <input type="radio" name="price" value="140-160" class="filter-input">
+                                <span class="ml-3 text-sm text-gray-700">$140 - $160</span>
+                            </label>
+                            <label class="flex items-center cursor-pointer">
+                                <input type="radio" name="price" value="160-200" class="filter-input">
+                                <span class="ml-3 text-sm text-gray-700">$160+</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Grid -->
+            <div class="lg:w-3/4">
+                <!-- Sort Options -->
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center gap-4">
+                        <span class="text-sm text-gray-600">Sort by:</span>
+                        <select id="sort-select" class="border border-gray-300 rounded-md px-3 py-2 text-sm">
+                            <option value="featured">Featured</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="newest">Newest</option>
+                        </select>
+                    </div>
+                    <div class="text-sm text-gray-600">
+                        <span id="product-count">12</span> products
+                    </div>
+                </div>
+
+                <!-- Product Grid -->
+                <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+                    <!-- Products will be populated by JavaScript -->
+                </div>
+
+                <!-- Load More -->
+                <div class="text-center mt-12">
+                    <button id="load-more" class="bg-gray-100 text-gray-700 px-8 py-3 rounded-md hover:bg-gray-200 transition-colors">
+                        Load More Products
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h3 class="text-2xl font-light mb-4 text-gradient">WoolTech</h3>
+                <p class="text-gray-400 mb-6">Natural wool meets urban tech</p>
+                <p class="text-sm text-gray-500">
+                    © 2024 WoolTech. Crafted with sustainable materials for conscious consumers.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script>
+        // Enhanced filter functionality
+        document.addEventListener('DOMContentLoaded', () => {
+            // Size option styling
+            document.querySelectorAll('.size-option').forEach(option => {
+                option.addEventListener('click', () => {
+                    const checkbox = option.previousElementSibling;
+                    checkbox.checked = !checkbox.checked;
+                    option.classList.toggle('bg-gray-900');
+                    option.classList.toggle('text-white');
+                    option.classList.toggle('bg-gray-100');
+                    
+                    if (window.woolApp) {
+                        window.woolApp.handleFilterChange();
+                    }
+                });
+            });
+
+            // Color swatch styling
+            document.querySelectorAll('input[name="color"]').forEach(input => {
+                input.addEventListener('change', () => {
+                    const swatch = input.parentElement.querySelector('.color-swatch');
+                    if (input.checked) {
+                        swatch.classList.add('active');
+                    } else {
+                        swatch.classList.remove('active');
+                    }
+                });
+            });
+
+            // Clear filters
+            document.getElementById('clear-filters').addEventListener('click', () => {
+                // Clear all checkboxes
+                document.querySelectorAll('.filter-input').forEach(input => {
+                    input.checked = false;
+                });
+                
+                // Reset visual states
+                document.querySelectorAll('.size-option').forEach(option => {
+                    option.classList.remove('bg-gray-900', 'text-white');
+                    option.classList.add('bg-gray-100');
+                });
+                
+                document.querySelectorAll('.color-swatch').forEach(swatch => {
+                    swatch.classList.remove('active');
+                });
+
+                // Reset filters
+                if (window.woolApp) {
+                    window.woolApp.filters = { size: [], color: [], priceRange: [0, 200], style: [] };
+                    window.woolApp.renderProducts();
+                }
+            });
+
+            // Sort functionality
+            document.getElementById('sort-select').addEventListener('change', (e) => {
+                const sortBy = e.target.value;
+                if (window.woolApp) {
+                    let sortedProducts = [...window.woolApp.products];
+                    
+                    switch (sortBy) {
+                        case 'price-low':
+                            sortedProducts.sort((a, b) => a.price - b.price);
+                            break;
+                        case 'price-high':
+                            sortedProducts.sort((a, b) => b.price - a.price);
+                            break;
+                        case 'newest':
+                            sortedProducts.sort((a, b) => b.id - a.id);
+                            break;
+                        default:
+                            // Featured - keep original order
+                            break;
+                    }
+                    
+                    window.woolApp.renderProducts(sortedProducts);
+                }
+            });
+
+            // Load more functionality
+            document.getElementById('load-more').addEventListener('click', () => {
+                // Simulate loading more products
+                const button = document.getElementById('load-more');
+                button.textContent = 'Loading...';
+                button.disabled = true;
+                
+                setTimeout(() => {
+                    button.textContent = 'Load More Products';
+                    button.disabled = false;
+                    // In a real app, this would load more products from an API
+                }, 1000);
+            });
+
+            // Update product count
+            function updateProductCount() {
+                const count = document.querySelectorAll('#product-grid .product-card').length;
+                document.getElementById('product-count').textContent = count;
+            }
+
+            // Override the renderProducts method to update count
+            if (window.woolApp) {
+                const originalRenderProducts = window.woolApp.renderProducts;
+                window.woolApp.renderProducts = function(products = this.products) {
+                    originalRenderProducts.call(this, products);
+                    updateProductCount();
+                };
+            }
+        });
+    </script>
+</body>
+</html>
